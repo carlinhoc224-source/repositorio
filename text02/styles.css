@@ -1,0 +1,468 @@
+
+/* CONFIGURAÇÃO GERAL */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+  line-height: 1.6;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  transition: background .2s, opacity .2s;
+}
+
+button:hover {
+  opacity: .9;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* CABEÇALHO */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px clamp(16px, 4vw, 56px);
+  background: #1746e8;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px #00000018;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 25px);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tab {
+  color: white;
+  background: transparent;
+  padding: 9px 13px;
+}
+
+.tab.active {
+  color: #1746e8;
+  background: white;
+  font-weight: 700;
+}
+
+#totalAlunos {
+  display: inline-block;
+  white-space: nowrap;
+  background: #ffffff25;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 13px;
+}
+
+/* CONTEÚDO */
+.container {
+  width: min(1200px, 100%);
+  margin: 24px auto;
+  padding: 0 clamp(12px, 3vw, 24px);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 15px #00000008;
+  animation: fadeIn .3s ease;
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.3;
+}
+
+.hero {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(120deg, #1746e8, #647df4);
+  color: white;
+}
+
+.hero h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 8px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 0 20px;
+}
+
+.muted,
+.formula {
+  color: #666;
+  font-size: 14px;
+}
+
+/* FORMULÁRIOS */
+label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #d7dce5;
+  border-radius: 8px;
+  background: white;
+  color: #222;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+}
+
+.btn-blue {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-green {
+  background: #16a34a;
+  color: white;
+}
+
+.btn-red {
+  background: white;
+  color: #b62626;
+  border: 1px solid #b62626;
+}
+
+.inline-form {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.inline-form input {
+  flex: 1;
+}
+
+.inline-form button {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.disc-list {
+  margin-top: 12px;
+}
+
+.disc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.disc-item button {
+  flex-shrink: 0;
+  padding: 5px 9px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.toolbar > div {
+  flex: 1;
+  min-width: 160px;
+  max-width: 320px;
+}
+
+.toolbar button {
+  flex-shrink: 0;
+}
+
+/* TABELAS RESPONSIVAS */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 12px;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 11px 10px;
+  border: 1px solid #e9edf2;
+  text-align: left;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+th {
+  background: #f1f5f9;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td button {
+  margin: 0;
+}
+
+.nota-input {
+  width: 76px;
+  min-width: 60px;
+  padding: 7px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aprovado {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.reprovado {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.status-message {
+  min-height: 20px;
+  color: #166534;
+  font-size: 14px;
+}
+
+.site-footer {
+  padding: 20px;
+  text-align: center;
+  color: #667085;
+  font-size: 13px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TABLETS */
+@media (max-width: 850px) {
+  .site-header {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-header nav {
+    justify-content: space-between;
+  }
+
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* TELEMÓVEIS */
+@media (max-width: 520px) {
+  .site-header {
+    padding: 14px;
+  }
+
+  .site-header nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-header ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .tab {
+    width: 100%;
+    padding: 10px 6px;
+  }
+
+  #totalAlunos {
+    align-self: flex-start;
+  }
+
+  .container {
+    margin-top: 14px;
+  }
+
+  .hero {
+    min-height: 230px;
+  }
+
+  .inline-form {
+    gap: 6px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .toolbar > div {
+    max-width: none;
+  }
+
+  .toolbar button {
+    width: 100%;
+  }
+
+  .nota-input {
+    width: 64px;
+  }
+}
+
+/* IMPRESSÃO */
+@media print {
+  .site-header nav,
+  .site-footer,
+  #aba-inicio,
+  #aba-alunos,
+  #aba-notas,
+  .toolbar button {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  #aba-boletim[hidden] {
+    display: block !important;
+  }
+
+  #aba-boletim .card {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .table-responsive {
+    overflow: visible;
+  }
+
+  table {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  th,
+  td {
+    padding: 5px;
+    font-size: 10px;
+  }
+}

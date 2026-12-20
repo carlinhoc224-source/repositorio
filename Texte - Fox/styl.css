@@ -1,0 +1,317 @@
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+     
+}
+html {
+    scroll-behavior: smooth;
+}
+/* Animações Modernas */
+@keyframes fadeInUp {
+   from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.ver .inner-left-right{
+    animation: fadeInUp 1s ease-out;
+}
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+}
+.topo {
+    background-color: rgba(0, 0, 0, 0.816);
+    color: #fff;
+    display: flex;
+    backdrop-filter: blur(10px);
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+strong {
+    background-color: white;
+    color: #2c3e50;
+}
+
+/*.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+*/
+.menu-nav{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.menu-nav ul a, .login-trigger {
+    color: #fff;
+    padding: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.menu-nav ul li a:hover, .login-trigger:hover {
+    background-color: #2c3e502c;
+    border-radius: 15px;
+    padding: 10px 15px;
+}
+button{
+    text-align: center;
+    padding: 6px;
+    width: 100px;
+    font-size: 16px;
+    background: transparent;
+    color: #2c3e50;
+    border: 2px solid #2c3e50;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.btn-3 {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    animation: fadeInUp 1s ease-out;
+}
+button:hover{
+    background-color: #2c3e50;
+    color: white;   
+}
+/*main*/
+.inner-left-right {
+    display: flex;
+    flex-direction: row; /* Lado a lado no computador */
+    align-items: center;
+    gap: 40px;
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+}
+
+.inner-left, .inner-right {
+    flex: 1;
+}
+.bto {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #1a1a2e;
+    animation: fadeInUp 1s ease-out;
+}
+.fox{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Divide em colunas dinamicamente */
+    gap: 20px;
+    border-radius: 10px;
+    background-color: #2c3e50;
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+    animation: bom 2s ease infinite;
+}
+@keyframes bom {
+    0% {box-shadow: 0 0 0 0 #2c3e508e;}
+    70% {box-shadow: 0 0 0 20px #2c3e5000;}
+    100% {box-shadow: 0 0 0 0 #2c3e5000;}
+}
+#fox{
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+    
+}
+.fox h2 {
+    margin-bottom: 10px;
+}
+#fox:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #00f7ff;
+}
+/*Configuração de 2 h1*/
+#bto{
+    margin-left: 110px;
+}
+.pri{
+    margin-bottom: 20px;
+    text-align: justify;
+    animation: fadeInUp 1s ease-out;
+}
+#IMG{
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    object-fit: cover;
+    animation: fadeInUp 1s ease-out;
+    
+}
+.h2{
+    margin-top: 10px;
+}
+.Bing{
+    margin-top: 20px;
+}
+#Bing{
+    margin-top: 30px;
+    margin-bottom: 0;
+    animation: fadeInUp 1s ease-out;
+}
+#btn-3{
+    margin-bottom: 30px;
+    margin-left: 110px;
+}
+ /* Janela de Login */
+div.login{
+    width: 90%;
+    max-width: 450px;
+    position: fixed; /* Alterado para fixed para sobrepor a página */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 20px 54px rgba(0, 112, 134, 0.7);
+    z-index: 2000;
+    display: none; /* Controlado pelo Javascript */
+}
+div.login .title{
+    padding: 20px;
+    text-align: center;
+    font-size: 24pt;
+    font-weight: bold;
+    color: #333;
+}
+div.login form{
+    display: block;
+    margin: auto;
+    padding: 24px;
+}
+div.login input.fixed{
+    display: block;
+    margin: 15px auto;
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+div.login button{
+    display: block;
+    margin: 20px auto;
+    padding: 10px 25px;
+    border: 1px solid #ccc;
+    background-color: #ccc;
+    border-radius: 44px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 80%;
+}
+div.login button:hover{
+    border: 1px solid #344ff3;
+    background-color: #344ff3;
+    color: #fff;
+}
+.close-btn {
+    text-align: right;
+    padding: 10px 20px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    color: #666;
+}
+/* Fundo escuro quando login abre */
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1500;
+    display: none;
+}
+footer{
+    background-color: black;
+    color: white;
+    margin-top: 20px;
+    cursor: pointer;
+    margin: auto;
+    font-size: 0.8em;
+}
+.pot{
+    text-align: center;
+    margin: auto;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em;
+}
+/* =======================================================
+   MÉDIA QUERIES - ADAPTAÇÃO PARA TELEMÓVEIS (Ecrãs Pequenos)
+   ======================================================= */
+@media (max-width: 768px) {
+    
+    /* Transforma o topo num bloco vertical */
+    .topo {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .menu-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .menu-nav ul li a, .login-trigger {
+        padding: 8px;
+    }
+
+    .menu-nav ul li a:hover, .login-trigger:hover {
+        padding: 8px 9%;
+    }  
+
+    /* Coloca o texto e a imagem um por baixo do outro */
+    .inner-left-right {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Inverte a ordem na segunda secção para o texto não ficar imprensado incorretamente */
+    .info-section .inner-left-right {
+        flex-direction: column-reverse; 
+    }
+}
+
+ 

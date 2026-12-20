@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Loft</title>
+     <link rel="stylesheet" href="styl - Cópia.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="scroll"></div>
+        <h1>Livi<strong>Bing</strong></h1>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="rev">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="menu-nav">
+            <a href="#Inicio">Incio</a>
+            <a href="#Serviços">Serviços</a>
+            <a href="https://josebakadev.github.io/Portfolio/" target="_blank" rel="esterno">Logares</a>
+            <a href="#Contacto">Contacto</a>
+            <a href="#" id="authBtn" class="bt-none">Login</a>
+        </nav>
+        <button onclick="login()" class="authBt" >Entrar</button>
+    </header>
+    <!-- Fundo escuro atrás do login -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Caixa de Login posicionada fora do Header -->
+    <div class="login" id="loginBox">
+       <div class="close-btn" id="closeLogin">X</div>
+         <p class="title" id="formTitle">Faça login</p>
+         <form id="authForm" onsubmit="validaSenha(event)">
+            <input type="email" id="userEmail" class="fixed" placeholder="E-mail" required>
+            <div style=" display: flex;justify-content: space-between;font-size: 12px;margin-bottom: 20px">
+                <input type="password" id="userPassword" class="fixed" placeholder="Palavra-passe" required>
+                <button type="button" onclick="mostraSenha()" style="position: absolute;right: 38px;top: 246px;border: none;background: none;cursor: pointer;"><abbr title="Mostra palavra-passe" style="text-decoration: none;">&times;</abbr></button>
+            </div>
+            <div style=" display: flex;justify-content: space-between;font-size: 12px;margin-bottom: 20px"> 
+                <label><input type="checkbox" class="ter"> Lembrar-me</label>
+                <a href="#" onclick="alert('Link enviado para o seu e-mail!')" style="text-decoration: none;">Esqueceu a senha?</a>
+            </div>
+            <button type="submit" id="submitAuth">Entrar</button>
+         </form>
+       </div>
+    </div>
+    <main>    
+        <aside class="ver" id="Inicio">
+            <div class="inner-left-right">
+                <div class="inner-left">
+                    <h1 class="bto">Bing Bing</h1>
+                    <div class="rest">
+                        <p class="pri">
+                           Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illo laboriosam cum, molestiae praesentium quae consectetur corporis possimus qui, voluptas expedita, nisi beatae sed consequatur ducimus error blanditiis neque reiciendis. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab tempora voluptatibus ipsa repudiandae quidem, fugit sapiente modi corporis assumenda dolore.
+                        </p>
+                        <div id="btn">
+                            <button onclick="Menssagem()" class="btn-3">Ver mais</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner-right">
+                    <img src="images (12).jpg" id="IMG" alt="#">
+                </div>
+            </div>
+        </aside>
+        
+        <div class="fox" id="Serviços">
+            <div id="fox"><h2 class="h2">Bing</h2>
+                <p class="Bing">Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, fugiat.</p>
+                <button id="Bing" class="btn-3">Bing</button>
+            </div>
+            <div id="fox"><h2 class="h2">Bing</h2>
+                <p class="Bing">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto, eligendi!</p>
+                <button id="Bing" class="btn-3">Bing</button>
+            </div>
+            <div id="fox"><h2 class="h2">Bing</h2>
+                <p class="Bing">Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda, officia!</p>
+                <button id="Bing" class="btn-3">Bing</button>
+            </div>
+        </div>
+        <section>
+            <div class=".info-section">
+                <div class="inner-left-right">
+                    <div class="inner-left">
+                        <h1 class="bto">Bing Bing</h1>
+                        <div class="rest">
+                            <p class="pri" id="Menssagem">
+                               Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illo laboriosam cum, molestiae praesentium quae consectetur corporis possimus qui, voluptas expedita, nisi beatae sed consequatur ducimus error blanditiis neque reiciendis. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab tempora voluptatibus ipsa repudiandae quidem, fugit sapiente modi corporis assumenda dolore.
+                            </p>
+                            <div id="btn">
+                                <button onclick="Menssagem()" class="btn-3">Ver mais</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="inner-right">
+                        <img src="transferir (12).jpg" id="IMG" alt="#">
+                    </div>
+                </div>
+            </div>
+        </section>
+       
+    </main>
+    <footer id="Contacto">
+        <p class="pot" style="padding: 6px;">&copy; Desenvolvido por carlos António Rolando</p>
+    </footer>
+    
+    <script src="carlos.js"></script>
+</body>
+</html>

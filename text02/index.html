@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1746e8">
+  <title>Eval-IsmaGonga</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./scripts.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Eval-IsmaGonga</h1>
+
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><button type="button" class="tab active" data-tab="inicio">Início</button></li>
+        <li><button type="button" class="tab" data-tab="alunos">Registar</button></li>
+        <li><button type="button" class="tab" data-tab="notas">Notas</button></li>
+        <li><button type="button" class="tab" data-tab="boletim">Boletins</button></li>
+      </ul>
+      <span id="totalAlunos">0 alunos</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- INÍCIO -->
+    <section id="aba-inicio" class="aba">
+      <div class="hero card">
+        <h2>Bem-vindo!</h2>
+        <p>Sistema de Gestão de Provas e Avaliações Contínuas</p>
+        <button type="button" class="btn-blue" data-tab="alunos">
+          Começar a registar
+        </button>
+      </div>
+    </section>
+
+    <!-- REGISTO DE ALUNOS -->
+    <section id="aba-alunos" class="aba" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Adicionar aluno</h2>
+
+          <form id="formAluno">
+            <label for="nomeAluno">Nome completo</label>
+            <input id="nomeAluno" type="text"placeholder="Ex.: Carlos Arlet" required maxlength="120">
+
+            <label for="classeAluno">Classe</label>
+            <select id="classeAluno" required>
+              <option value="">Selecionar classe</option>
+              <option value="10º classe">10º classe</option>
+              <option value="11º classe">11º classe</option>
+              <option value="12º classe">12º classe</option>
+              <option value="13º classe">13º classe</option>
+            </select>
+
+            <label for="turmaAluno">Turma</label>
+            <input id="turmaAluno" type="text"placeholder="Ex.: A, B ou C" maxlength="30">
+
+            <button class="btn-blue" type="submit" style="margin-top: 15px;">Salvar aluno</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Disciplinas</h2>
+
+          <form id="formDisc" class="inline-form">
+            <label class="sr-only" for="novaDisc">Nova disciplina</label>
+            <input id="novaDisc" type="text"
+                   placeholder="Ex.: Matemática" required maxlength="80">
+            <button class="btn-green" type="submit" aria-label="Adicionar disciplina">+</button>
+          </form>
+
+          <div id="listaDisc" class="disc-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Lista de alunos</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Classe</th>
+                <th>Turma</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaAlunos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTAS -->
+    <section id="aba-notas" class="aba" hidden>
+      <div class="card">
+        <h2>Lançamento de notas</h2>
+        <p class="muted">Avaliação contínua e prova trimestral.</p>
+
+        <div class="grid2">
+          <div>
+            <label for="selectAluno">Selecionar aluno</label>
+            <select id="selectAluno"></select>
+          </div>
+          <div>
+            <label for="selectDisc">Disciplina</label>
+            <select id="selectDisc"></select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Trimestre</th>
+                <th>AC1 (25%)</th>
+                <th>AC2 (25%)</th>
+                <th>Prova (50%)</th>
+                <th>Média</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaNotas"></tbody>
+          </table>
+        </div>
+
+        <p class="formula">
+          Média trimestral = AC1 × 0,25 + AC2 × 0,25 + Prova × 0,50.
+          Média final = (T1 + T2 + T3) / 3.
+        </p>
+
+        <button id="btnSalvarNotas" class="btn-blue" type="button">
+          Salvar notas
+        </button>
+        <p id="mensagemNotas" class="status-message" role="status"></p>
+      </div>
+    </section>
+
+    <!-- BOLETIM -->
+    <section id="aba-boletim" class="aba" hidden>
+      <div class="card">
+        <h2>Boletim geral</h2>
+
+        <div class="toolbar">
+          <div>
+            <label for="filtroClasse">Filtrar por classe</label>
+            <select id="filtroClasse">
+              <option value="">Todas as classes</option>
+              <option value="10º classe">10º classe</option>
+              <option value="11º classe">11º classe</option>
+              <option value="12º classe">12º classe</option>
+              <option value="13º classe">13º classe</option>
+            </select>
+          </div>
+
+          <button id="btnImprimir" class="btn-green" type="button">
+            Imprimir boletim
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Disciplina</th>
+                <th>T1</th>
+                <th>T2</th>
+                <th>T3</th>
+                <th>Média final</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaBoletim"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Eval-IsmaGonga · Gestão de Provas e Avaliações | Carlos Rolando
+  </footer>
+   <script src="js.js"></script>
+</body>
+</html>
